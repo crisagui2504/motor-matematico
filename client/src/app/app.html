@@ -1,0 +1,29 @@
+<div class="distribucion">
+  <aside class="lateral">
+    <h1>Motor<br />Matemático</h1>
+    <nav>
+      @for (m of modulos; track m.ruta) {
+        <a [routerLink]="m.ruta" routerLinkActive="activa">
+          <span class="icono">{{ m.icono }}</span> {{ m.nombre }}
+        </a>
+      }
+    </nav>
+    <footer>
+      <label>
+        Precisión (dígitos)
+        <input
+          type="number"
+          min="4"
+          max="200"
+          [ngModel]="api.precision()"
+          (ngModelChange)="actualizarPrecision($event)"
+        />
+      </label>
+      <p class="nota">Todos los cálculos corren con precisión arbitraria — nunca float64.</p>
+    </footer>
+  </aside>
+
+  <main>
+    <router-outlet />
+  </main>
+</div>

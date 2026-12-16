@@ -1,0 +1,97 @@
+.distribucion {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  min-height: 100dvh;
+}
+
+.lateral {
+  background: var(--superficie);
+  border-right: 1px solid var(--borde);
+  padding: 1.5rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  position: sticky;
+  top: 0;
+  height: 100dvh;
+  box-sizing: border-box;
+}
+
+.lateral h1 {
+  font-size: 1.3rem;
+  margin: 0;
+  color: var(--acento);
+  letter-spacing: 0.02em;
+}
+
+.lateral nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.lateral nav a {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.55rem 0.75rem;
+  border-radius: 8px;
+  color: var(--texto);
+  text-decoration: none;
+  transition: background 0.15s ease;
+}
+
+.lateral nav a:hover {
+  background: var(--fondo);
+}
+
+.lateral nav a.activa {
+  background: var(--acento-suave);
+  color: var(--acento);
+  font-weight: 600;
+}
+
+.lateral .icono {
+  font-size: 1.15rem;
+  width: 1.4rem;
+  text-align: center;
+}
+
+.lateral footer {
+  margin-top: auto;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.lateral footer label {
+  display: grid;
+  gap: 0.3rem;
+  color: var(--texto-suave);
+  font-size: 0.85rem;
+}
+
+.lateral footer .nota {
+  font-size: 0.75rem;
+  color: var(--texto-suave);
+  margin: 0;
+}
+
+main {
+  padding: 2rem 2.5rem;
+  max-width: 1000px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+@media (max-width: 760px) {
+  .distribucion {
+    grid-template-columns: 1fr;
+  }
+  .lateral {
+    position: static;
+    height: auto;
+  }
+  main {
+    padding: 1.25rem;
+  }
+}
